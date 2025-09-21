@@ -1,0 +1,102 @@
+Objective:
+Create a full-stack web application named WAVIX, designed as an integrated platform for crowdsourced ocean hazard reporting and social media analytics. The application will feature a Python Flask backend powered by a pre-trained NLP model and a rich, interactive HTML/JavaScript frontend that matches the provided UI designs.
+
+Required Files to Upload:
+
+ocean_health_model.pkl (The pre-trained AI model)
+
+Part 1: The Python Backend API (main.py)
+Create a Python web server using the Flask framework. This will serve as the application's intelligent core.
+
+Load the AI Model: On startup, load the machine learning model from ocean_health_model.pkl.
+
+Create API Endpoint: Establish a single API endpoint at /analyze_report.
+
+This endpoint must accept POST requests with a JSON body containing a text field (e.g., {"text": "..."}).
+
+It should use the loaded AI model to analyze the text.
+
+The endpoint must return a detailed JSON response, including the predicted_category, confidence, and a dictionary of all_accuracies for every known hazard type.
+
+Enable CORS: Ensure the server allows cross-origin requests from the frontend.
+
+Part 2: The Interactive Frontend (index.html)
+Create a single, self-contained HTML file using Tailwind CSS and vanilla JavaScript. The design must closely follow the user-provided mockups.
+
+A. Layout and Core Components:
+
+Full-Screen Interactive Map:
+
+Use the Leaflet.js library to display a map that fills the entire background.
+
+Center the map on India's coastline (e.g., [20.5937, 78.9629]).
+
+Use two map tile layers: one dark theme (e.g., CartoDB Dark) and one light theme (e.g., OpenStreetMap).
+
+Main Control Panel (Left Side):
+
+This panel should have a semi-transparent, blurred background (backdrop-blur).
+
+Header: Display "WAVIX" as the main title and "Welcome back, xyz" as a subtitle.
+
+Quick Report Section:
+
+Title: "Report ocean hazards in your area"
+
+A textarea for users to type their report.
+
+An "Analyze with AI" button.
+
+A "Submit Report" button.
+
+Live Updates Section:
+
+A scrollable list area to display active hazard reports.
+
+Each item should show the hazard type (e.g., "High Waves"), a location, and a priority level (e.g., "High Priority").
+
+AI Assistant:
+
+A simple chat interface with a title like "AI Assistant" and a placeholder message.
+
+An input field for users to type questions.
+
+Top-Right Controls:
+
+SOS Button: A prominent red button labeled "SOS" with an emergency icon.
+
+Theme Switcher: A toggle switch to change between Dark and Light modes.
+
+Bottom-Right Controls:
+
+Feedback Button: A button that opens a simple feedback form/modal.
+
+Language Selector: Placeholders for "English | हिंदी".
+
+B. Functionality and Interactivity (JavaScript Logic):
+
+AI Analysis and Map Markers:
+
+When the "Analyze with AI" button is clicked, send the text from the textarea to the backend's /analyze_report endpoint.
+
+When the result is received, display the predicted category and confidence scores in a dedicated results area.
+
+If the "Submit Report" button is clicked and the AI confirms it's a hazard, add a new colored marker to the map at a random coastal location.
+
+The marker color should depend on the hazard type (e.g., Red for Oil Spill, Orange for Tidal Event, Yellow for General Disaster).
+
+Clicking the marker should show a popup with the report text.
+
+The new report should also be added to the "Live Updates" list in the control panel.
+
+SOS Functionality: When the SOS button is clicked, show a confirmation message like "SOS Alert Sent! Authorities have been notified with your location."
+
+Theme Switching: The dark/light mode toggle must:
+
+Change the CSS classes on the main HTML elements to switch between dark and light color schemes for the control panel, text, and buttons.
+
+Switch the active Leaflet.js map tile layer between the dark and light versions.
+
+AI Assistant Simulation: Simulate a basic conversation. If a user types "help" or "safety", display a pre-written safety tip in the chat window.
+
+Feedback: The feedback button should trigger a simple browser alert or a basic modal to simulate a feedback form.
